@@ -1,4 +1,4 @@
-# # Greenness, forest type and photosynthesis after wildfire
+# Greenness, forest type and photosynthesis after wildfire
 
 Hemes et al. (2023) consider a burned forest recovered once its photosynthesis matches that of similar unburned land. Their method cannot tell which plants grew back, and it estimates photosynthesis from satellite greenness. This pilot study looks at both points and asks: when a burned forest looks green again, what has really recovered?
 
