@@ -16,7 +16,13 @@ This is a pilot study. The sites are few and hand-picked, so the results show wh
 
 **1. The correction usually moved recovery by 0 to 3 years.**
 
-![Gap before each fire, and recovery year with and without the correction](figures/summary.png)
+![The Fountain fire from space in 1991, 1993, 2001 and 2009, and the greenness gap of the nine fires over time](figures/nine_fires_satellite.png)
+
+*Top: Landsat images of the Fountain fire. Bottom: greenness gap between burned and unburned forest, as 3-year averages. The gray band is the range of all nine fires.*
+
+![Greenness gap of the nine fires in each year since the fire](figures/recovery_heatmap.png)
+
+*Each box is one year. Brown is less green than unburned forest, green is greener, and the black box marks the recovery year after the correction.*
 
 | Fire | Gap before fire | Recovery year, uncorrected | Corrected |
 |---|---|---|---|
@@ -30,17 +36,21 @@ This is a pilot study. The sites are few and hand-picked, so the results show wh
 | Blue (2001) | +9% | 6 | 7 |
 | Canoe (2003) | −7% | not by 2024 | not by 2024 |
 
-Gaps are rounded, relative to unburned forest. Sugar is the exception, but I don't trust that jump: its line sits close to zero for years, so a tiny shift changes the answer. The yearly curves are in [nine_fires.png](figures/nine_fires.png).
+Gaps are rounded, relative to unburned forest. Sugar is the exception, but I don't trust that jump: its line sits close to zero for years, so a tiny shift changes the answer. The curves with and without the correction are in [this figure](figures/nine_fires.png).
 
 **2. Green again mostly meant conifer, but not everywhere.**
 
-![What the burned conifer land is today](figures/today.png)
+![Burned forest compared with its unburned control: share that is green again, and share mapped as conifer](figures/today.png)
 
-In Rainbow about half of the land that was green again was not mapped as conifer. In Cottonwood it was about a third. AlphaEarth, my second check, pointed the same way in both.
+In seven of the nine fires, the burned forest was about as green as its control, or greener. Rainbow was a little behind and Canoe was clearly behind.
 
-I only use AlphaEarth for Rainbow, Cottonwood and Canoe. In the other six fires it recognized just 68 to 74% of unburned conifer, so I ignore it there. Rainbow and Cottonwood are borderline: each scored 79% on one of the two tests, and my cutoff was about 80%.
+Green did not always mean conifer. In Rainbow, about half of the land that was green again was not mapped as conifer. In Cottonwood it was about a third.
 
-![Star fire before and today](figures/map_star.png)
+![Map of each fire today, showing where the burned forest is green again and where it is mapped as conifer](figures/map_nine_fires.png)
+
+*Each map has its own scale. White areas inside the black fire perimeter are not part of the analysis. A close-up of the Star fire, before the fire and today, is in [this figure](figures/map_star.png).*
+
+AlphaEarth, my second check, pointed the same way in Rainbow and Cottonwood. I only use it for those two fires and Canoe. In the other six fires it recognized just 68 to 74% of unburned conifer, so I ignore it there. Rainbow and Cottonwood are borderline: each scored 79% on one of the two tests, and my cutoff was about 80%.
 
 **3. At a tower site in New Mexico, greenness came back within two years. Photosynthesis mostly hasn't, 12 years later.**
 
@@ -53,7 +63,7 @@ A 2013 fire killed every tree around one of two towers in the Valles Caldera are
 | Greenness | 81% | 117% | 117% |
 | Photosynthesis (tower GPP) | 50% | 68% | 53% |
 
-The result held for 2015 to 2021 when I used one satellite for all years, stricter data quality, or no unburned site. Within 1 km of the tower instead of 250 m, greenness was 103%, still well above GPP. Single years are noisy: before the fire, GPP already ranged from 86 to 141%. The one high year after the fire, 2021, came from a poor year at the unburned site, not a recovery at the burned one.Greenness also dropped to 85% in 2020 and rose again in 2021. I have not looked into why.
+The result held for 2015 to 2021 when I used one satellite for all years, stricter data quality, or no unburned site. Within 1 km of the tower instead of 250 m, greenness was 103%, still well above GPP. Single years are noisy: before the fire, GPP already ranged from 86 to 141%. The one high year after the fire, 2021, came from a poor year at the unburned site, not a recovery at the burned one. Greenness also dropped to 85% in 2020 and rose again in 2021. I have not looked into why.
 
 My guess is that new grass, shrubs or young trees look brighter from above than the old conifers did, while photosynthesizing less. I haven't checked what grew back.
 
@@ -82,14 +92,15 @@ For the towers:
 
 - I picked the nine fires by hand, so they don't represent all of California.
 - Greenness is not GPP.
+- "Burned" means inside the mapped fire perimeter. I did not use burn severity, so some pixels may have burned lightly or not at all.
 - Even unburned forest passes the "green again" test only 73 to 88% of the time.
 - Fountain was largely replanted and Star partly. I haven't confirmed the others.
+- "Not mapped as conifer" could mean shrubs, or young conifers that the map missed. I haven't checked aerial photos yet.
 - The vegetation map and AlphaEarth both use Landsat, so they aren't fully independent.
 - The tower results come from two burned sites, so they are case studies. In New Mexico the unburned forest is a different type (ponderosa pine) and about 500 m lower. It is also close to the edge of the fire: about 20% of the land within 250 m of it shows a weak burn signal, though none within 100 m. Without that site, the conclusion holds: for 2015 to 2021, greenness was 121% of its prefire level and GPP 56%.
-- The towers are two burned sites, so they are case studies. In New Mexico the unburned forest is a different type (ponderosa pine) and about 500 m lower. It is also close to the edge of the fire: about 20% of the 250 m around it shows a weak burn signal, though none within 100 m. The result is the same without it.
 - Tower GPP is estimated from CO₂ exchange, not measured directly. Many summer months at the burned New Mexico tower are partly filled in.
 - The paper also adjusts NIRv for sunlight and temperature. I didn't, so this tests raw greenness, not the paper's GPP.
-- The main New Mexico result uses the official Landsat product. The extra checks, the maps and the Arizona numbers use images I corrected for haze with a simple formula. In New Mexico the two versions were within 5 points every year. I haven't compared them in Arizona.
+- The main New Mexico result uses the official Landsat product. The extra checks, the maps and the main Arizona numbers use images I corrected for haze with a simple formula. In New Mexico the two versions were within 5 points every year. In Arizona, burned forest greenness was 49% below unburned with the official product and 46% with mine, and thinned forest was 21% below in both.
 - I did no formal statistical test, so I describe differences by size and by whether they held up under other choices.
 
 ## Files
@@ -99,8 +110,8 @@ For the towers:
 - `flagstaff_towers.ipynb`: the same for Arizona
 - `tower_data.py`: how the tables in `data/` were made, except `valles_nirv_official.csv`, which comes from the last cell of the New Mexico notebook
 - `valles_maps.py`: the two New Mexico maps
-- `data/`: tower GPP and Landsat greenness
-- `figures/`: the graphs and map
+- `data/`: tower GPP and Landsat greenness, the New Mexico greenness maps (`valles_maps_nirv.npz`) and the Fountain satellite images (`fountain_satellite.npz`)
+- `figures/`: the graphs and maps
 - `results/today.csv`: the numbers behind question 2, in percent
 - `results/summary.csv`: gaps and recovery years for question 1
 - `results/*_yearly.csv`: yearly greenness for each fire
@@ -113,10 +124,12 @@ The two tower notebooks need only the files in `data/`. To run `wildfire_pilot.i
 - Vegetation maps: [Bhoot et al. 2026](https://doi.org/10.1029/2025JG009105), files on [Zenodo](https://zenodo.org/records/14919626)
 - Fire perimeters: [CAL FIRE FRAP](https://frap.fire.ca.gov/mapping/gis-data/)
 - From Earth Engine: Landsat (including the main New Mexico result), LCMS, PRISM, SRTM and AlphaEarth embeddings
+- Related study: [Celebrezze et al. 2024](https://doi.org/10.1186/s42408-024-00288-6) found that a fast spectral recovery does not necessarily mean the forest has recovered.
 - Related study: [Fan et al. 2026](https://doi.org/10.1016/j.agrformet.2025.110963) found that satellites can miss GPP loss after fire. They already used US-Vcm, comparing before and after. I added an unburned site and 30 m Landsat.
 - New Mexico towers (CC-BY-4.0), by Marcy Litvak, AmeriFlux FLUXNET-1F, version v1.3_r1: [US-Vcm Valles Caldera Mixed Conifer](https://doi.org/10.17190/AMF/2229391), [US-Vcp Valles Caldera Ponderosa Pine](https://doi.org/10.17190/AMF/2229392)
 - Arizona towers (CC-BY-4.0), by Sabina Dore and Thomas Kolb, AmeriFlux FLUXNET-1F, version v1.3_r1: [US-Fwf Flagstaff - Wildfire](https://doi.org/10.17190/AMF/2469452), [US-Fuf Flagstaff - Unmanaged Forest](https://doi.org/10.17190/AMF/2007174), [US-Fmf Flagstaff - Managed Forest](https://doi.org/10.17190/AMF/2007173)
 - Landsat for the other tower numbers and the New Mexico maps: Google's public Landsat bucket (Collection 1)
+- Fountain satellite images: Google's public Landsat bucket (Collection 1)
 - Elevation on the fire map: AWS Terrain Tiles
 
 ## Acknowledgments
